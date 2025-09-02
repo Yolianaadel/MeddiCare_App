@@ -18,6 +18,7 @@ class MedicationDetailsPage extends StatefulWidget {
 class _MedicationDetailsPageState extends State<MedicationDetailsPage> {
   late String medName;
   late String period;
+  bool isTaken = false;
 
   @override
   void initState() {
@@ -28,20 +29,18 @@ class _MedicationDetailsPageState extends State<MedicationDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    double cardHeight = 120;
-
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: Colors.grey[50],
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          "Medical Details",
+          "Medication Details",
           style: TextStyle(
               fontWeight: FontWeight.bold,
-              fontSize: 11,
+              fontSize: 18,
               color: Colors.white),
         ),
         centerTitle: true,
@@ -54,10 +53,10 @@ class _MedicationDetailsPageState extends State<MedicationDetailsPage> {
                 MaterialPageRoute(
                   builder: (_) => EditMedicationPage(
                     medName: medName,
-                    dosage: "1 pill",
+                    dosage: "100mg",
                     period: period,
-                    days: ["Mon", "Tue"],
-                    notes: "",
+                    days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                    notes: "Take with food",
                     onEdit: (newName, newDosage, newPeriod, newDays, newNotes) {
                       setState(() {
                         medName = newName;
@@ -65,15 +64,8 @@ class _MedicationDetailsPageState extends State<MedicationDetailsPage> {
                       });
                     },
                     onDelete: () async {
-                      // 🔹 هنا ممكن تضيف كود حذف من Firestore لو حابة
-                      // await FirebaseFirestore.instance
-                      //     .collection('medications')
-                      //     .doc(medicationId)
-                      //     .delete();
-
-                      // اغلاق الصفحات بعد الحذف
-                      Navigator.pop(context); // يغلق صفحة التعديل
-                      Navigator.pop(context); // يغلق صفحة التفاصيل
+                      Navigator.pop(context);
+                      Navigator.pop(context);
                     },
                   ),
                 ),
@@ -88,9 +80,7 @@ class _MedicationDetailsPageState extends State<MedicationDetailsPage> {
               colors: [
                 Color(0xFF6A85F1),
                 Color(0xFFB7D2EE),
-                Color(0xFFFFFFFF),
               ],
-              stops: [0.0, 0.6, 1.0],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
@@ -102,160 +92,302 @@ class _MedicationDetailsPageState extends State<MedicationDetailsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
+            // Main Medication Card
+            Container(
               width: double.infinity,
-              height: cardHeight,
-              child: Card(
-                margin: const EdgeInsets.symmetric(vertical: 2),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(9)),
-                elevation: 2,
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CircleAvatar(
-                        radius: 20,
-                        backgroundColor: const Color(0xFF6A85F1),
-                        child: const Icon(Icons.medication,
-                            color: Colors.white, size: 30),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        medName,
-                        style: const TextStyle(
-                            fontSize: 10, fontWeight: FontWeight.bold),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        "Take 1 pill after meal",
-                        style: TextStyle(fontSize: 8, color: Colors.black54),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.1),
+                    spreadRadius: 1,
+                    blurRadius: 10,
+                    offset: const Offset(0, 2),
                   ),
-                ),
+                ],
               ),
-            ),
-
-            SizedBox(
-              width: double.infinity,
-              height: cardHeight,
-              child: Card(
-                margin: const EdgeInsets.symmetric(vertical: 6),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
-                color: Colors.grey[200],
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text(
-                        "Details",
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
-                            color: Colors.black),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        "Frequency: Once a day",
-                        style: TextStyle(fontSize: 10, color: Colors.black),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        "Time: ${period == "Morning" ? "08:00 AM" : "08:00 PM"}",
-                        style: const TextStyle(fontSize: 10, color: Colors.black),
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        "Start Date: 18-Aug-2025",
-                        style: TextStyle(fontSize: 10, color: Colors.black),
-                      ),
-                    ],
+              child: Column(
+                children: [
+                  // Medication Icon
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF6A85F1).withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Icon(
+                      Icons.medication,
+                      color: Color(0xFF6A85F1),
+                      size: 40,
+                    ),
                   ),
-                ),
-              ),
-            ),
-
-            SizedBox(
-              width: double.infinity,
-              height: cardHeight,
-              child: Card(
-                margin: const EdgeInsets.symmetric(vertical: 6),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
-                color: Colors.deepPurple[45],
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
-                      Text(
-                        "Schedule",
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
-                            color: Colors.deepPurple),
-                      ),
-                      SizedBox(height: 8),
-                      Text("Morning: 08:00 AM",
-                          style: TextStyle(fontSize: 10, color: Colors.black87)),
-                      SizedBox(height: 4),
-                      Text("Evening: 09:00 PM",
-                          style: TextStyle(fontSize: 10, color: Colors.black87)),
-                    ],
+                  const SizedBox(height: 16),
+                  
+                  // Medication Name
+                  Text(
+                    medName,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            Center(
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6A85F1),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
-                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => EditMedicationPage(
-                        medName: medName,
-                        dosage: "1 pill",
-                        period: period,
-                        days: ["Mon", "Tue"],
-                        notes: "",
-                        onEdit: (newName, newDosage, newPeriod, newDays, newNotes) {
-                          setState(() {
-                            medName = newName;
-                            period = newPeriod;
-                          });
-                        },
-                        onDelete: () async {
-                          Navigator.pop(context); // يغلق صفحة التعديل
-                          Navigator.pop(context); // يغلق صفحة التفاصيل
-                        },
+                  const SizedBox(height: 8),
+                  
+                  // Dosage
+                  Text(
+                    "100mg",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey[600],
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  
+                  // Status Badge
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: isTaken ? Colors.green : Colors.orange,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      isTaken ? "Taken" : "Pending",
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
                       ),
                     ),
-                  );
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Details Section
+            _buildSectionTitle("Details"),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey[200]!),
+              ),
+              child: Column(
+                children: [
+                  _buildDetailRow("Frequency", "Once daily"),
+                  const SizedBox(height: 12),
+                  _buildDetailRow("Time", period),
+                  const SizedBox(height: 12),
+                  _buildDetailRow("Start Date", "9/8/2025"),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Schedule Section
+            _buildSectionTitle("Schedule"),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey[200]!),
+              ),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  _buildDayChip("Mon", true),
+                  _buildDayChip("Tue", true),
+                  _buildDayChip("Wed", true),
+                  _buildDayChip("Thu", true),
+                  _buildDayChip("Fri", true),
+                  _buildDayChip("Sat", true),
+                  _buildDayChip("Sun", true),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Notes Section
+            _buildSectionTitle("Notes"),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.grey[200]!),
+              ),
+              child: Text(
+                "Take with food",
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey[600],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 32),
+
+            // Action Button
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: isTaken ? Colors.orange : Colors.green,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(25),
+                  ),
+                  elevation: 2,
+                ),
+                onPressed: () {
+                  setState(() {
+                    isTaken = !isTaken;
+                  });
                 },
-                icon: const Icon(Icons.edit, color: Colors.white),
-                label: const Text("Edit Medication",
-                    style: TextStyle(fontSize: 11, color: Colors.white)),
+                child: Text(
+                  isTaken ? "Mark as Not Taken" : "Mark as Taken",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Delete Button
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: Colors.red, width: 1),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(25),
+                  ),
+                ),
+                onPressed: () {
+                  _showDeleteDialog();
+                },
+                child: const Text(
+                  "Delete Medication",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.red,
+                  ),
+                ),
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: Colors.black87,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDetailRow(String label, String value) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 16,
+            color: Colors.grey[600],
+          ),
+        ),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: Colors.black87,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDayChip(String day, bool isSelected) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: isSelected ? const Color(0xFF6A85F1).withOpacity(0.1) : Colors.grey[100],
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isSelected ? const Color(0xFF6A85F1) : Colors.grey[300]!,
+          width: 1,
+        ),
+      ),
+      child: Text(
+        day,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          color: isSelected ? const Color(0xFF6A85F1) : Colors.grey[600],
+        ),
+      ),
+    );
+  }
+
+  void _showDeleteDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Delete Medication"),
+          content: Text("Are you sure you want to delete $medName?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context); // Close dialog
+                Navigator.pop(context); // Go back to previous screen
+              },
+              child: const Text(
+                "Delete",
+                style: TextStyle(color: Colors.red),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
